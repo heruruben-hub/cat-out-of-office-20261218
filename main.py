@@ -7,16 +7,23 @@ LINE = (
 )
 
 
+def write_entry(path):
+    payload = LINE.rstrip("\n") + "\n"
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(payload)
+    os.replace(tmp, path)
+
+
 def main():
+    if not 1 <= len(LINE) <= 200:
+        raise ValueError(f"entry length {len(LINE)} outside 1-200 characters")
     try:
         os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE)
+        write_entry("/output/entry.txt")
     except OSError:
         os.makedirs("out", exist_ok=True)
-        with open(os.path.join("out", "entry.txt"), "w", encoding="utf-8") as f:
-            f.write(LINE)
+        write_entry(os.path.join("out", "entry.txt"))
 
 
 if __name__ == "__main__":
